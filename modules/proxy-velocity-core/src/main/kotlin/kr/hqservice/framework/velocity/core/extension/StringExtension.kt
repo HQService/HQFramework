@@ -8,7 +8,7 @@ private val specialColors = arrayOf("&l", "&n", "&m", "&o", "&k", "§l", "§n", 
 private val patterns = listOf(Gradient, Solid)
 
 internal fun Color.toLegacyString(): String {
-    val hex = red.toString(16) + blue.toString(16) + green.toString(16)
+    val hex = (rgb and 0xffffff).toString(16).padStart(6, '0')
     return "§x${hex.map { "§$it" }.joinToString("")}"
 }
 
